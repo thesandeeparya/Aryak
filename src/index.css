@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-aryak-bg: #0A0A0A;
+  --color-aryak-bg-soft: #0D0D0D;
+  --color-aryak-ink: #E0E0E0;
+  --color-aryak-line: #1A1A1A;
+  --color-aryak-border: #222222;
+  --color-aryak-accent: #00FF41;
+  --color-aryak-muted: #666666;
+  --color-aryak-danger: #FF3B30;
+  --color-aryak-success: #00FF41;
+  --color-aryak-warning: #FF9500;
+  --color-aryak-subtle: #111111;
+}
+
+@layer base {
+  body {
+    @apply bg-aryak-bg text-aryak-ink font-sans antialiased selection:bg-white selection:text-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tighter uppercase font-black;
+  }
+}
+
+@layer components {
+  /* Bold Typography Theme Components */
+  .system-label {
+    @apply text-xs tracking-[0.4em] text-aryak-muted uppercase font-bold mb-2;
+  }
+
+  .metric-large {
+    @apply text-8xl font-black tracking-tighter leading-none text-white;
+  }
+
+  .card-technical {
+    @apply border border-aryak-border bg-aryak-subtle p-6 transition-all duration-200 hover:border-white;
+  }
+
+  .btn-primary {
+    @apply bg-white text-black px-6 py-3 uppercase font-black text-xs tracking-[0.2em] transition-all hover:bg-white/90 disabled:opacity-50;
+  }
+
+  .btn-primary-accent {
+    @apply bg-aryak-accent text-black px-6 py-3 uppercase font-black text-xs tracking-[0.2em] transition-all hover:bg-aryak-accent/90 disabled:opacity-50 shadow-[0px_0px_20px_0px_rgba(0,255,65,0.2)];
+  }
+
+  .btn-outline {
+    @apply border border-aryak-border text-aryak-ink px-6 py-3 uppercase font-black text-xs tracking-[0.2em] transition-all hover:border-white disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply border border-aryak-danger/50 text-aryak-danger px-6 py-3 uppercase font-black text-xs tracking-[0.2em] transition-all hover:bg-aryak-danger hover:text-white disabled:opacity-50;
+  }
+
+  .input-aryak {
+    @apply bg-black border border-aryak-border text-aryak-ink px-4 py-3 outline-none focus:border-white transition-all placeholder:text-aryak-muted text-sm;
+  }
+
+  .data-label {
+    @apply text-[10px] uppercase tracking-widest text-aryak-muted font-bold;
+  }
+
+  .data-value {
+    @apply font-mono text-xs uppercase text-aryak-accent;
+  }
+
+  .mission-item {
+    @apply flex items-center justify-between p-5 border border-aryak-border bg-aryak-subtle hover:border-white transition-colors cursor-pointer;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-aryak-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-aryak-border hover:bg-aryak-muted transition-all;
+}
+
+
